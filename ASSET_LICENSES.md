@@ -2,3 +2,6 @@
 The assets/ felt texture, botanical ornament, card back, suit silhouettes and ace wreath were created procedurally for this revision, without extracting pixels or tracing the supplied reference. The existing court-art.webp is retained from the supplied v0.2 archive; its original provenance and commercial-use rights have not been independently verified. System fonts are used. No third-party assets were added. This is not a legal clearance opinion.
 
 v0.4: paper and wood textures and revised floral back generated procedurally. Existing court illustrations remain unchanged and require provenance verification before commercial release.
+
+
+v0.5: original procedural fine felt, paper and floral engravings; retained court art still requires rights verification.

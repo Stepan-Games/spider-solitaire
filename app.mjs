@@ -36,7 +36,7 @@ function cardElement(c,i,col,top){
   const corner='<span class="corner">'+rank(c.rank)+'<b>'+suitIcon(c.suit)+'</b></span>';
   const center=c.rank>=11
     ? '<span aria-hidden="true" class="court court-'+rank(c.rank).toLowerCase()+'"><span>'+({11:'♞',12:'♛',13:'♚'}[c.rank])+'</span></span>'
-    : '<span aria-hidden="true" class="pips '+(c.rank===1?'ace':'')+'">'+pipLayouts[c.rank].map(([x,y])=>'<span class="pip" style="--x:'+x+'%;--y:'+y+'%;--rotate:'+(y>50?180:0)+'deg">'+suitIcon(c.suit)+'</span>').join('')+'</span>';
+    : '<span aria-hidden="true" class="pips '+(c.rank===1?'ace':'')+'">'+pipLayouts[c.rank].map(([x,y])=>[x,50+(y-50)*1.24]).map(([x,y])=>'<span class="pip" style="--x:'+x+'%;--y:'+y+'%;--rotate:'+(y>50?180:0)+'deg">'+suitIcon(c.suit)+'</span>').join('')+'</span>';
   el.innerHTML=corner+center+corner.replace('corner','corner bottom-corner');
   return el;
 }
@@ -67,7 +67,7 @@ function render(){
     if(suggestion?.to===col)column.classList.add('hint-target');
     maxHeight=Math.max(maxHeight,y+cardH);board.append(column);
   });
-  board.style.minHeight=Math.max(innerWidth<=540?260:320,maxHeight+12)+'px';
+  board.style.minHeight=Math.max(innerWidth<=540?160:220,maxHeight+8)+'px';
   if(game.completed.length===8&&!winShown){winShown=true;setTimeout(()=>{if(game.completed.length===8)showWin();},200);}
 }
 function commit(operation){
