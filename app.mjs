@@ -57,7 +57,7 @@ function render(){
   $('foundation').replaceChildren(...Array.from({length:8},(_,i)=>{const a=document.createElement('div');const suit=game.completed[i];a.className='foundation-slot'+(suit?' done':'')+(red(suit)?' red':'');a.innerHTML=suit?'<span class="foundation-ace">A</span>'+suitIcon(suit):'☆';return a;}));
   const board=$('board');board.replaceChildren();
   const w=(board.clientWidth-9*parseFloat(getComputedStyle(board).columnGap))/10;
-  const cardH=w/.66;const downGap=Math.max(9,Math.min(24,w*.17));const upGap=Math.max(16,Math.min(43,w*.32));
+  const cardH=w/.66;const downGap=Math.max(5,Math.min(24,w*.155));const upGap=Math.max(9,Math.min(43,w*.31));
   let maxHeight=cardH;
   game.columns.forEach((c,col)=>{
     const column=document.createElement('div');column.className='column';column.dataset.col=col;
