@@ -42,6 +42,7 @@ function cardElement(c,i,col,top){
 }
 function clock(){const t=Math.floor(game.elapsed);$('time').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
 function render(){
+  cancelDrag();
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===game.difficulty)));
   $('moves').textContent=game.moves;$('score').textContent=game.score;clock();$('undo').disabled=!history.length;
   $('hint').disabled=game.completed.length===8;
@@ -113,43 +114,55 @@ function targetInfo(el){
   if(!c)return null;
   return {col:Number(c.dataset.col),index:button?.classList.contains('card')?Number(button.dataset.index):undefined};
 }
+let returning=null;
+function clearGhost(d=drag){
+  d?.ghost?.remove();d?.nodes?.forEach(n=>n.classList.remove('drag-source'));
+  d?.target?.classList.remove('drop-target');
+}
+function cancelDrag(){
+  const d=drag;drag=null;clearGhost(d);
+  if(d&&board.hasPointerCapture(d.id))board.releasePointerCapture(d.id);
+  if(returning){returning.cancel();returning=null;}
+}
+function positionGhost(d,x,y){d.left=x-d.dx;d.top=y-d.dy;d.ghost.style.transform=`translate3d(${d.left}px,${d.top}px,0)`;}
 board.addEventListener('pointerdown',e=>{
   if(e.button!==0||game.completed.length===8||drag)return;
+  if(returning){returning.cancel();returning=null;}
   const info=targetInfo(e.target);if(!info)return;
-  drag={...info,x:e.clientX,y:e.clientY,id:e.pointerId,el:e.target.closest('.card'),active:false};
+  const el=e.target.closest('.card');
+  const d=drag={...info,x:e.clientX,y:e.clientY,id:e.pointerId,el,active:false,threshold:e.pointerType==='touch'?4:1};
   board.setPointerCapture(e.pointerId);
+  if(info.index===undefined||!movable(game,info.col,info.index))return;
+  e.preventDefault();
+  const rect=el.getBoundingClientRect();d.dx=e.clientX-rect.left;d.dy=e.clientY-rect.top;d.originX=rect.left;d.originY=rect.top;
+  d.nodes=[...board.querySelectorAll('.column[data-col="'+d.col+'"] .card')].slice(d.index);
+  const ghost=document.createElement('div');ghost.className='drag-ghost';ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
+  d.nodes.forEach(n=>{const copy=n.cloneNode(true);copy.classList.remove('selected','hint-source','drag-source');copy.style.setProperty('--top',(n.getBoundingClientRect().top-rect.top)+'px');ghost.append(copy);});
+  d.ghost=ghost;positionGhost(d,e.clientX,e.clientY);document.body.append(ghost);d.nodes.forEach(n=>n.classList.add('drag-source'));
 });
-function clearGhost(){
-  drag?.ghost?.remove();document.querySelectorAll('.drag-source,.drop-target').forEach(el=>el.classList.remove('drag-source','drop-target'));
-}
+function targetAt(d,x,y){const column=document.elementFromPoint(x,y)?.closest('.column');return column&&legalMove(game,d.col,d.index,Number(column.dataset.col))?column:null;}
 board.addEventListener('pointermove',e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  const d=drag;
-  if(!d.active){
-    if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6||d.index===undefined||!movable(game,d.col,d.index))return;
-    d.active=true;selected=null;suggestion=null;
-    document.querySelectorAll('.selected,.hint-source,.hint-target').forEach(el=>el.classList.remove('selected','hint-source','hint-target'));
-    const rect=d.el.getBoundingClientRect();
-    d.dx=d.x-rect.left;d.dy=d.y-rect.top;
-    const ghost=document.createElement('div');ghost.className='drag-ghost';ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
-    const nodes=[...board.querySelectorAll('.column[data-col="'+d.col+'"] .card')].slice(d.index);
-    nodes.forEach((n,i)=>{const copy=n.cloneNode(true);copy.style.setProperty('--top',(n.getBoundingClientRect().top-rect.top)+'px');ghost.append(copy);n.classList.add('drag-source');});
-    document.body.append(ghost);d.ghost=ghost;
-  }
-  d.ghost.style.left=(e.clientX-d.dx)+'px';d.ghost.style.top=(e.clientY-d.dy)+'px';
-  const column=document.elementFromPoint(e.clientX,e.clientY)?.closest('.column');
-  const target=column&&legalMove(game,d.col,d.index,Number(column.dataset.col))?column:null;
-  document.querySelectorAll('.drop-target').forEach(el=>{if(el!==target)el.classList.remove('drop-target');});
-  if(target)target.classList.add('drop-target');
+  const d=drag;if(!d||d.id!==e.pointerId||!d.ghost)return;
+  positionGhost(d,e.clientX,e.clientY);
+  if(!d.active&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>=d.threshold){d.active=true;selected=null;suggestion=null;document.querySelectorAll('.selected,.hint-source,.hint-target').forEach(el=>el.classList.remove('selected','hint-source','hint-target'));}
+  if(!d.active)return;
+  const target=targetAt(d,e.clientX,e.clientY);
+  if(target!==d.target){d.target?.classList.remove('drop-target');target?.classList.add('drop-target');d.target=target;}
 });
 board.addEventListener('pointerup',e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  const d=drag;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.column');
-  clearGhost();drag=null;
-  if(d.active){if(!target||!tryMove(d.col,d.index,Number(target.dataset.col))){status('Сюда нельзя переместить карты.');render();}}
-  else select(d.col,d.index);
+  const d=drag;if(!d||d.id!==e.pointerId)return;drag=null;
+  if(board.hasPointerCapture(d.id))board.releasePointerCapture(d.id);
+  if(!d.active){clearGhost(d);select(d.col,d.index);return;}
+  const target=targetAt(d,e.clientX,e.clientY);d.target?.classList.remove('drop-target');
+  if(target){clearGhost(d);if(tryMove(d.col,d.index,Number(target.dataset.col)))return;}
+  status('Сюда нельзя переместить карты.');
+  if(!d.ghost?.isConnected||matchMedia('(prefers-reduced-motion: reduce)').matches){clearGhost(d);return;}
+  const animation=d.ghost.animate([{transform:d.ghost.style.transform},{transform:`translate3d(${d.originX}px,${d.originY}px,0)`}],{duration:160,easing:'ease-out',fill:'forwards'});
+  returning=animation;const finish=()=>{clearGhost(d);if(returning===animation)returning=null;};animation.onfinish=finish;animation.oncancel=finish;
 });
-board.addEventListener('pointercancel',()=>{clearGhost();drag=null;render();});
+board.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancelDrag();});
+board.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)cancelDrag();});
+window.addEventListener('blur',cancelDrag);
 // Keyboard-generated clicks; pointer interactions handled above.
 board.addEventListener('click',e=>{if(e.detail!==0)return;const info=targetInfo(e.target);if(info)select(info.col,info.index);});
 $('stock').onclick=doDeal;$('undo').onclick=undo;$('hint').onclick=doHint;
@@ -173,7 +186,7 @@ function showWin(){
   modal('<h2>Победа!</h2><p>Все восемь мастей собраны. Отличная партия.</p><p>Ходов: '+game.moves+' · Очков: '+game.score+'</p><div class="dialog-actions"><button class="quiet" id="close">Закрыть</button><button class="primary" id="again">Новая игра</button></div>');
   $('close').onclick=()=>dialog.close();$('again').onclick=()=>start(game.difficulty);
 }
-document.addEventListener('keydown',e=>{if(dialog.open)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}if(e.key==='Escape'){selected=null;suggestion=null;render();}});
+document.addEventListener('keydown',e=>{if(dialog.open)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}if(e.key==='Escape'){cancelDrag();selected=null;suggestion=null;render();}});
 let lastTick=Date.now();
 setInterval(()=>{const now=Date.now();if(!document.hidden&&!dialog.open&&game.completed.length<8&&game.moves>0){game.elapsed+=Math.min(2,(now-lastTick)/1000);clock();if(Math.floor(game.elapsed)%5===0)save();}lastTick=now;},1000);
 document.addEventListener('visibilitychange',()=>{save();lastTick=Date.now();});

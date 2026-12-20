@@ -91,7 +91,7 @@ body{background:#4c4130 url('assets/wood.webp') repeat;color:#eee6d4}
 .quiet,.tool{color:#e1d3b0;background:transparent;border:1px solid transparent;text-shadow:0 1px 2px #000}
 .quiet:hover,.tool:hover{background:#d6bd7820;border-color:#c4aa6840}
 .tool span{color:#cbb681}.stats span,.bottom p{font-family:inherit}.stats strong{font-size:1.12rem}
-.card:not(.back),.foundation-slot.done{background:#ebdcb8 url('assets/paper.webp?v=6') center/100% 100% no-repeat;border-color:#d5c29a}
+.card:not(.back),.foundation-slot.done{background:#ebdcb8 url('assets/paper.webp?v=7') center/100% 100% no-repeat;border-color:#d5c29a}
 .card .corner{font-family:'Times New Roman',Georgia,serif;font-weight:normal;letter-spacing:-.08em;transform:scaleX(.82);line-height:.95}
 .card .corner.bottom-corner{transform:rotate(180deg) scaleX(.82)}
 .pips.ace{background:none}.pips.ace .pip{width:37%}
@@ -100,3 +100,14 @@ body{background:#4c4130 url('assets/wood.webp') repeat;color:#eee6d4}
 .column .slot,.column .card:last-child{transition:box-shadow .18s ease,filter .18s ease}
 .column.drop-target .slot,.column.drop-target .card:last-child,.column.hint-target .slot,.column.hint-target .card:last-child{outline:none!important;box-shadow:0 0 13px 5px #f5df9b66,0 0 25px 10px #f5df9b25;filter:brightness(1.045)}
 @media(prefers-reduced-motion:reduce){.column .slot,.column .card:last-child{transition:none}}
+
+/* v0.7 — immediate pointer capture and quiet materials */
+.card .corner{font-weight:500;-webkit-text-stroke:.13px currentColor}
+.card:not(.back),.foundation-slot.done{background-size:100% 100%}
+.card:not(:disabled):active{transform:none}
+.drag-ghost{left:0;top:0;filter:drop-shadow(0 3px 4px #0005);will-change:transform;container-type:inline-size}
+.drag-ghost .card{transition:none!important;transform:none!important;filter:none!important;pointer-events:none}
+.column.drop-target .slot:not(:last-child),.column.hint-target .slot:not(:last-child){box-shadow:none!important;filter:none!important;outline:none!important}
+.column.drop-target .card:last-child,.column.drop-target .slot:last-child{box-shadow:0 0 9px 3px #f4e7c56b,0 0 18px 5px #f4e7c529;filter:brightness(1.025);transition:box-shadow 100ms ease,filter 100ms ease}
+.column .card:last-child,.column .slot:last-child{transition:box-shadow 130ms ease,filter 130ms ease}
+@media(prefers-reduced-motion:reduce){.column .card:last-child,.column .slot:last-child{transition:none}}

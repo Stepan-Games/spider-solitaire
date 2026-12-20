@@ -1,4 +1,4 @@
-# Паук — пасьянс (v0.6 Vintage)
+# Паук — пасьянс (v0.7 Vintage)
 Независимый браузерный прототип. Без сервера, учётных записей и рекламы.
 
 ## GitHub Pages
@@ -19,3 +19,6 @@ node --test tests/*.test.mjs
 ```
 Движок: engine.mjs. Интерфейс: app.mjs, index.html, style.css. Графика: court-art.webp, icon.svg. 
 Сохранение партий — localStorage. Случайные раздачи не гарантированно решаемы. Работа PWA зависит от браузера.
+
+## v0.7 verification
+Engine: five automated tests passed; app syntax checked. Browser interaction test could not run because Chromium blocked local navigation. Pointer timing, touch behavior, visual quality and frame rate remain unverified. Invalid drops animate back in 160 ms; valid drops currently render immediately. Mouse gesture classification threshold 1 px, touch 4 px; visual ghost is created on pointerdown.

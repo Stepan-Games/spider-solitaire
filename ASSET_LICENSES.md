@@ -6,4 +6,4 @@ v0.4: paper and wood textures and revised floral back generated procedurally. Ex
 
 v0.5: original procedural fine felt, paper and floral engravings; retained court art still requires rights verification.
 
- v0.6: procedural uniform paper texture; derived transparent court artwork retains the original unresolved provenance. System serif fonts only.
+ v0.7: procedural uniform paper texture; derived transparent court artwork retains the original unresolved provenance. System serif fonts only.
