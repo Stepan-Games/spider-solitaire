@@ -15,6 +15,7 @@ function save(){
 function status(text){$('status').textContent=text;}
 const rank=n=>({1:'A',11:'J',12:'Q',13:'K'}[n]||String(n));
 const suitName=s=>({'♠':'пики','♥':'червы','♣':'трефы','♦':'бубны'}[s]);
+const suitIcon=s=>'<i aria-hidden="true" class="suit-icon suit-'+({'♠':'spade','♥':'heart','♦':'diamond','♣':'club'}[s]||'spade')+'"></i>';
 const red=s=>s==='♥'||s==='♦';
 // Standard pip geometry, rendered independently of visual theme.
 const pipLayouts={
@@ -30,12 +31,12 @@ const pipLayouts={
 function cardElement(c,i,col,top){
   const el=document.createElement('button');
   el.type='button';el.className='card'+(!c.up?' back':red(c.suit)?' red':'');el.style.setProperty('--top',top+'px');
-  el.dataset.index=i;el.dataset.col=col;el.setAttribute('aria-label',c.up?rank(c.rank)+' '+suitName(c.suit):'Закрытая карта');
+  el.style.zIndex=String(i+1);el.dataset.index=i;el.dataset.col=col;el.setAttribute('aria-label',c.up?rank(c.rank)+' '+suitName(c.suit):'Закрытая карта');
   if(!c.up){el.tabIndex=-1;return el;}
-  const corner='<span class="corner">'+rank(c.rank)+'<b>'+c.suit+'</b></span>';
+  const corner='<span class="corner">'+rank(c.rank)+'<b>'+suitIcon(c.suit)+'</b></span>';
   const center=c.rank>=11
     ? '<span aria-hidden="true" class="court court-'+rank(c.rank).toLowerCase()+'"><span>'+({11:'♞',12:'♛',13:'♚'}[c.rank])+'</span></span>'
-    : '<span aria-hidden="true" class="pips '+(c.rank===1?'ace':'')+'">'+pipLayouts[c.rank].map(([x,y])=>'<span class="pip" style="--x:'+x+'%;--y:'+y+'%;--rotate:'+(y>50?180:0)+'deg">'+c.suit+'</span>').join('')+'</span>';
+    : '<span aria-hidden="true" class="pips '+(c.rank===1?'ace':'')+'">'+pipLayouts[c.rank].map(([x,y])=>'<span class="pip" style="--x:'+x+'%;--y:'+y+'%;--rotate:'+(y>50?180:0)+'deg">'+suitIcon(c.suit)+'</span>').join('')+'</span>';
   el.innerHTML=corner+center+corner.replace('corner','corner bottom-corner');
   return el;
 }
@@ -53,10 +54,10 @@ function render(){
   $('stock').classList.toggle('hinted',!!suggestion?.deal);
   $('stock').style.outline=suggestion?.deal?'2px solid #e3eda4':'none';
   $('progress').textContent=game.completed.length+' / 8';
-  $('foundation').replaceChildren(...Array.from({length:8},(_,i)=>{const a=document.createElement('div');const suit=game.completed[i];a.className='foundation-slot'+(suit?' done':'')+(red(suit)?' red':'');a.textContent=suit||'♠';return a;}));
+  $('foundation').replaceChildren(...Array.from({length:8},(_,i)=>{const a=document.createElement('div');const suit=game.completed[i];a.className='foundation-slot'+(suit?' done':'')+(red(suit)?' red':'');a.innerHTML=suit?'<span class="foundation-ace">A</span>'+suitIcon(suit):'☆';return a;}));
   const board=$('board');board.replaceChildren();
   const w=(board.clientWidth-9*parseFloat(getComputedStyle(board).columnGap))/10;
-  const cardH=w/.72;const downGap=Math.max(9,Math.min(18,w*.17));const upGap=Math.max(16,Math.min(31,w*.32));
+  const cardH=w/.66;const downGap=Math.max(9,Math.min(24,w*.17));const upGap=Math.max(16,Math.min(43,w*.32));
   let maxHeight=cardH;
   game.columns.forEach((c,col)=>{
     const column=document.createElement('div');column.className='column';column.dataset.col=col;
