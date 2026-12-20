@@ -82,3 +82,21 @@ body{background:#4c4130 url('assets/wood.webp') repeat;color:#eee6d4}
 /* v0.5 — fine woven felt and engraved card details */
 .table{background-size:100% 100%,100% 100%,512px 512px;background-image:url('assets/ornament.svg'),radial-gradient(ellipse at 48% 28%,#a1a46a0d,transparent 65%,#111b1155),url('assets/felt.webp');box-shadow:inset 0 0 0 9px #34482c55,inset 0 0 0 10px #b1a36a77,inset 0 0 0 15px #34482c44,inset 0 0 0 16px #b1a36a44,0 4px 10px #0007}.card .corner{font-family:'Liberation Sans Narrow','Arial Narrow',Georgia,serif;font-weight:400;letter-spacing:-.07em;transform:scaleX(.82);transform-origin:left top;top:3%;z-index:2}.card .corner.bottom-corner{transform:rotate(180deg) scaleX(.82);transform-origin:center;bottom:3%}.card .corner b{width:.58em;height:.62em}.pips{inset:1% 3%}.pip{width:26%}.court{inset:3% 8%;border:0;border-radius:0;mix-blend-mode:multiply}.card:not(.back){box-shadow:0 1px 2px #17200d77,inset 0 0 1px #fff9e0}.card.red:not(.back){color:#a32229}.foundation-slot{background:#dce1ce15}.bottom{margin-top:5px}.stock:disabled{opacity:.65}.stock-count{display:none}
 @media(min-width:541px){.topbar{padding-block:3px}.gamebar{margin-bottom:5px}.stats{padding-block:2px}.table{padding-top:16px;padding-bottom:8px;min-height:calc(100dvh - 112px)}.table-top{margin-bottom:16px}footer{display:none}.bottom{position:sticky;bottom:0;z-index:20}.tool{min-height:30px}.bottom p{font-size:.75rem}}
+/* v0.6 — restrained antique typography and diffuse valid-drop light */
+:root{font-family:Georgia,'Palatino Linotype','Book Antiqua',serif;color:#e8ddc1}
+.brand h1{font-family:Georgia,'Palatino Linotype',serif;font-weight:normal;letter-spacing:.025em}
+.primary,.quiet,.tool,.difficulty button,.stats strong{font-family:inherit;font-weight:normal;letter-spacing:.025em}
+.topbar,.bottom{background:linear-gradient(180deg,#38352a,#191b15 70%);border-color:#887b504d}
+.primary,.difficulty button[aria-pressed=true]{background:linear-gradient(#e9d8ae,#c6aa73);color:#322a1b;box-shadow:inset 0 1px #fff3d4a0,0 1px 3px #0005;border:1px solid #aa915d;border-radius:4px}
+.quiet,.tool{color:#e1d3b0;background:transparent;border:1px solid transparent;text-shadow:0 1px 2px #000}
+.quiet:hover,.tool:hover{background:#d6bd7820;border-color:#c4aa6840}
+.tool span{color:#cbb681}.stats span,.bottom p{font-family:inherit}.stats strong{font-size:1.12rem}
+.card:not(.back),.foundation-slot.done{background:#ebdcb8 url('assets/paper.webp?v=6') center/100% 100% no-repeat;border-color:#d5c29a}
+.card .corner{font-family:'Times New Roman',Georgia,serif;font-weight:normal;letter-spacing:-.08em;transform:scaleX(.82);line-height:.95}
+.card .corner.bottom-corner{transform:rotate(180deg) scaleX(.82)}
+.pips.ace{background:none}.pips.ace .pip{width:37%}
+.court{background-image:url('assets/court-transparent.webp');background-color:transparent;mix-blend-mode:multiply}
+.card.selected,.card.hint-source{outline:none;box-shadow:0 0 12px 4px #f4df9b65,0 2px 3px #0005;filter:brightness(1.035)}
+.column .slot,.column .card:last-child{transition:box-shadow .18s ease,filter .18s ease}
+.column.drop-target .slot,.column.drop-target .card:last-child,.column.hint-target .slot,.column.hint-target .card:last-child{outline:none!important;box-shadow:0 0 13px 5px #f5df9b66,0 0 25px 10px #f5df9b25;filter:brightness(1.045)}
+@media(prefers-reduced-motion:reduce){.column .slot,.column .card:last-child{transition:none}}

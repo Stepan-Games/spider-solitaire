@@ -137,9 +137,10 @@ board.addEventListener('pointermove',e=>{
     document.body.append(ghost);d.ghost=ghost;
   }
   d.ghost.style.left=(e.clientX-d.dx)+'px';d.ghost.style.top=(e.clientY-d.dy)+'px';
-  document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));
   const column=document.elementFromPoint(e.clientX,e.clientY)?.closest('.column');
-  if(column&&legalMove(game,d.col,d.index,Number(column.dataset.col)))column.classList.add('drop-target');
+  const target=column&&legalMove(game,d.col,d.index,Number(column.dataset.col))?column:null;
+  document.querySelectorAll('.drop-target').forEach(el=>{if(el!==target)el.classList.remove('drop-target');});
+  if(target)target.classList.add('drop-target');
 });
 board.addEventListener('pointerup',e=>{
   if(!drag||drag.id!==e.pointerId)return;
