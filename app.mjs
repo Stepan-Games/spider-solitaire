@@ -1,5 +1,5 @@
-import {newGame,clone,movable,legalMove,move,deal,canDeal,hint,valid} from './engine.mjs';
-import {TEN_PIPS,initialDealOrder,extraDealOrder,dealPresentation,movePresentation,collectionOrder,stackScale} from './presentation.mjs?v=20.0';
+import {newGame,clone,movable,legalMove,move,deal,canDeal,hint,valid} from './engine.mjs?v=21.0';
+import {TEN_PIPS,initialDealOrder,extraDealOrder,dealPresentation,movePresentation,collectionOrder,stackScale,victoryFrames} from './presentation.mjs?v=21.0';
 const $=id=>document.getElementById(id);
 const KEY='spider-studio:v1';
 let game=newGame(),history=[],initial=clone(game),selected=null,suggestion=null,drag=null,winShown=false;
@@ -8,6 +8,24 @@ try{
   const saved=JSON.parse(localStorage.getItem(KEY)||'null');
   if(saved&&valid(saved.game)){restored=true;game=saved.game;initial=valid(saved.initial)?saved.initial:clone(game);history=Array.isArray(saved.history)?saved.history.filter(valid).slice(-200):[];}
 }catch{}
+const preferences=['show-stats','empty-deal'];
+const settingsKey='spider-studio:preferences';
+function syncSettings(){
+  const stats=document.querySelector('.stats');
+  stats.classList.toggle('muted',!$('show-stats').checked);
+  stats.setAttribute('aria-hidden',String(!$('show-stats').checked));
+}
+try{
+  const savedPrefs=JSON.parse(localStorage.getItem(settingsKey)||'{}');
+  for(const id of preferences)$(id).checked=savedPrefs[id]!==false;
+}catch{}
+syncSettings();
+for(const id of preferences)$(id).onchange=()=>{
+  syncSettings();
+  try{localStorage.setItem(settingsKey,JSON.stringify(Object.fromEntries(preferences.map(key=>[key,$(key).checked]))));}
+  catch{status('Настройки действуют до закрытия страницы.');}
+  if(suggestion?.deal){suggestion=null;render();}
+};
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify({game,history,initial}));storageOK=true;}
   catch{storageOK=false;}
@@ -110,8 +128,8 @@ function tryMove(from,index,to){
 }
 function doDeal(){
   if(dealing)return;
-  if(!canDeal(game)){status(game.stock.length?'Перед раздачей заполните все пустые столбцы.':'Все карты уже розданы.');return;}
-  commit(()=>deal(game),true);
+  if(!canDeal(game,$('empty-deal').checked)){status(game.stock.length?'Перед раздачей заполните все пустые столбцы.':'Все карты уже розданы.');return;}
+  commit(()=>deal(game,$('empty-deal').checked),true);
 }
 function undo(){
   if(dealing||!history.length)return;
@@ -119,7 +137,7 @@ function undo(){
 }
 function doHint(){
   if(dealing)return;
-  selected=null;suggestion=hint(game);render();
+  selected=null;suggestion=hint(game,$('empty-deal').checked);render();
   if(suggestion?.deal)status('Подсказка: раздайте новые карты.');
   else if(suggestion)status('Подсказка: перенесите отмеченные карты в подсвеченный столбец.');
   else status('Полезных ходов не найдено. Попробуйте отменить ход или начните новую игру.');
@@ -159,6 +177,9 @@ function collect(view){
     target:$('foundation').children[slot].getBoundingClientRect(),
     cards:Array.from(board.children[col].querySelectorAll('.card')).slice(start,start+13).reverse().map(node=>({node,r:node.getBoundingClientRect()}))
   }));
+  for(const {col} of runs){
+    if(!game.columns[col].length)board.children[col].classList.add('exposed');
+  }
   try{
     plans.forEach(({target:t,cards},n)=>cards.forEach(({node,r},i)=>{
       const flight=flyingCard(node.cloneNode(true),r,'collect');
@@ -169,7 +190,7 @@ function collect(view){
       const first=at(r.x,r.y,1);
       const last=at(t.x+(t.width-r.width)/2,t.y+(t.height-r.height)/2,t.width/r.width);
       entry.animation=flight.animate([{transform:first},{transform:last}],
-        {duration:355,delay:55+n*155+i*23,easing:'cubic-bezier(.23,.66,.28,1)',fill:'both'});
+        {duration:460,delay:35+n*185+i*37,easing:'cubic-bezier(.32,.13,.32,1)',fill:'both'});
       entry.animation.onfinish=()=>{if(dealing===batch&&!--batch.remaining)finishDealing();};
     }));
   }catch{finishDealing();}
@@ -196,14 +217,8 @@ function celebrate(){
     const i=state.count++,j=i%8,rank=1+Math.floor(i/8),r=rects[j];
     const card=cardElement({up:true,suit:game.completed[j],rank},0,0,0);
     const flight=flyingCard(card,r,'fall');
-    const drift=r.width*(.72*Math.sin(i*2.39)-.33);
-    const turn=14*Math.sin(i*1.76+.4);
-    const distance=innerHeight-r.top+r.height*.28;
-    const frames=Array.from({length:37},(_,k)=>{
-      const u=k/36,x=r.x+drift*u,y=r.y+distance*(.14*u+.86*u*u);
-      return {transform:'translate3d('+x+'px,'+y+'px,0) rotate('+turn*u+'deg)'};
-    });
-    const anim=flight.animate(frames,{duration:1550-330*(1-Math.exp(-i/25)),fill:'both'});
+    const frames=victoryFrames(r,innerHeight,i);
+    const anim=flight.animate(frames,{duration:1920-310*(1-Math.exp(-i/25)),fill:'both'});
     if(rank===13)slots[j].classList.add('emptied');
     anim.onfinish=()=>{flight.remove();if(i===103&&celebration===state)endCelebration();};
     if(i<103)state.timer=setTimeout(drop,98+124*Math.exp(-i/17));
@@ -248,7 +263,7 @@ function animateDealCards(order,opening,after=null){
   const batch=dealing={entries:[],after,remaining:entries.length};
   board.inert=true;board.setAttribute('aria-busy','true');
   $('stock').disabled=true;$('undo').disabled=true;$('hint').disabled=true;
-  const step=opening?22:47,duration=opening?305:315;
+  const step=opening?22:47,duration=opening?340:360;
   try{
     entries.forEach(({node,rect},i)=>{
       const flight=document.createElement('div');flight.className='deal-flight';
@@ -261,7 +276,7 @@ function animateDealCards(order,opening,after=null){
       const animation=flight.animate([
         {transform:'translate3d('+sx+'px,'+sy+'px,0)',opacity:1},
         {transform:'translate3d('+rect.left+'px,'+rect.top+'px,0)',opacity:1}
-      ],{delay:i*step,duration,easing:'cubic-bezier(.23,.66,.28,1)',fill:'none'});
+      ],{delay:i*step,duration,easing:'cubic-bezier(.29,.14,.33,1)',fill:'none'});
       entry.animation=animation;
       animation.onfinish=()=>{
         if(dealing!==batch)return;
@@ -277,40 +292,39 @@ function targetInfo(el){
   if(!c)return null;
   return {col:Number(c.dataset.col),index:button?.classList.contains('card')?Number(button.dataset.index):undefined};
 }
-let returning=null;
-function clearGhost(d=drag){
-  d?.ghost?.remove();d?.nodes?.forEach(n=>n.classList.remove('drag-source'));
+function clearCarry(d){
   d?.target?.classList.remove('drop-target');
+  if(!d?.nodes)return;
+  d.nodes.forEach(n=>n.classList.remove('carried'));
+  d.column.classList.remove('moving','exposed');
+  for(const name of ['--carry-x','--carry-y'])d.column.style.removeProperty(name);
 }
 function cancelDrag(){
-  const d=drag;drag=null;clearGhost(d);
+  const d=drag;drag=null;clearCarry(d);
   if(d&&board.hasPointerCapture(d.id))board.releasePointerCapture(d.id);
-  if(returning){returning.cancel();returning=null;}
 }
-function positionGhost(d,x,y){d.left=x-d.dx;d.top=y-d.dy;d.ghost.style.transform=`translate3d(${d.left}px,${d.top}px,0)`;}
 board.addEventListener('pointerdown',e=>{
-  if(e.button!==0||game.completed.length===8||drag||dealing)return;
-  if(returning){returning.cancel();returning=null;}
+  if(e.button!==0||game.completed.length===8||dealing)return;
+  if(drag&&drag.id===e.pointerId)cancelDrag();
+  if(drag)return;
   const info=targetInfo(e.target);if(!info)return;
-  const el=e.target.closest('.card');
-  const d=drag={...info,x:e.clientX,y:e.clientY,id:e.pointerId,el,active:false,threshold:e.pointerType==='touch'?4:1};
+  const d=drag={...info,x:e.clientX,y:e.clientY,id:e.pointerId,active:false,threshold:e.pointerType==='touch'?4:0};
   board.setPointerCapture(e.pointerId);
   if(info.index===undefined||!movable(game,info.col,info.index))return;
   e.preventDefault();
-  const rect=el.getBoundingClientRect();d.dx=e.clientX-rect.left;d.dy=e.clientY-rect.top;d.originX=rect.left;d.originY=rect.top;
-  d.nodes=[...board.querySelectorAll('.column[data-col="'+d.col+'"] .card')].slice(d.index);
-  const ghost=document.createElement('div');ghost.className='drag-ghost';ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
-  d.nodes.forEach(n=>{const copy=n.cloneNode(true);copy.classList.remove('selected','hint-source','drag-source');copy.style.setProperty('--top',(n.getBoundingClientRect().top-rect.top)+'px');ghost.append(copy);});
-  d.ghost=ghost;positionGhost(d,e.clientX,e.clientY);$('drag-layer').append(ghost);d.nodes.forEach(n=>n.classList.add('drag-source'));
+  d.column=board.children[d.col];
+  d.nodes=Array.from(d.column.children).slice(d.index+1);
+  for(const n of d.nodes)n.getAnimations().filter(a=>a.id==="return").forEach(a=>a.cancel());
+  d.rect=d.nodes[0].getBoundingClientRect();
+  d.targets=Array.from(board.children).filter(c=>legalMove(game,d.col,d.index,+c.dataset.col))
+    .map(column=>({column,r:column.lastElementChild.getBoundingClientRect()}));
 });
-function targetAt(d,x,y){
-  const first=d.ghost.firstElementChild.getBoundingClientRect();
+function targetAt(d,dx,dy){
+  const {left,top,right,bottom,width,height}=d.rect;
+  const first={left:left+dx,top:top+dy,right:right+dx,bottom:bottom+dy,width,height};
   const pad=Math.min(12,Math.max(8,first.width*.08));
   let best=null,bestScore=-Infinity;
-  for(const column of board.querySelectorAll('.column')){
-    const col=Number(column.dataset.col);
-    if(!legalMove(game,d.col,d.index,col))continue;
-    const r=column.lastElementChild.getBoundingClientRect();
+  for(const {column,r} of d.targets){
     const ox=Math.min(first.right,r.right)-Math.max(first.left,r.left);
     const oy=Math.min(first.bottom,r.bottom)-Math.max(first.top,r.top);
     const overlap=Math.max(0,ox)*Math.max(0,oy)/(first.width*first.height);
@@ -322,24 +336,35 @@ function targetAt(d,x,y){
   }
   return best;
 }
-board.addEventListener('pointermove',e=>{
-  const d=drag;if(!d||d.id!==e.pointerId||!d.ghost)return;
-  positionGhost(d,e.clientX,e.clientY);
-  if(!d.active&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>=d.threshold){d.active=true;selected=null;suggestion=null;document.querySelectorAll('.selected,.hint-source,.hint-target').forEach(el=>el.classList.remove('selected','hint-source','hint-target'));}
-  if(!d.active)return;
-  const target=targetAt(d,e.clientX,e.clientY);
+function carry(d,e){
+  if(!d.nodes)return;
+  const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.active){
+    if(!(dx||dy)||Math.hypot(dx,dy)<d.threshold)return;
+    d.active=true;selected=null;suggestion=null;
+    document.querySelectorAll('.selected,.hint-source,.hint-target').forEach(el=>el.classList.remove('selected','hint-source','hint-target'));
+    d.column.classList.add('moving');
+    if(d.index===0)d.column.classList.add('exposed');
+    d.nodes.forEach(n=>n.classList.add('carried'));
+  }
+  d.column.style.setProperty('--carry-x',dx+'px');
+  d.column.style.setProperty('--carry-y',dy+'px');
+  const target=targetAt(d,dx,dy);
   if(target!==d.target){d.target?.classList.remove('drop-target');target?.classList.add('drop-target');d.target=target;}
+}
+board.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(e.pointerType==='mouse'&&!(e.buttons&1)){cancelDrag();return;}
+  carry(drag,e);
 });
 board.addEventListener('pointerup',e=>{
-  const d=drag;if(!d||d.id!==e.pointerId)return;drag=null;
-  if(board.hasPointerCapture(d.id))board.releasePointerCapture(d.id);
-  if(!d.active){clearGhost(d);select(d.col,d.index);return;}
-  positionGhost(d,e.clientX,e.clientY);const target=targetAt(d,e.clientX,e.clientY);d.target?.classList.remove('drop-target');
-  if(target){clearGhost(d);if(tryMove(d.col,d.index,Number(target.dataset.col)))return;}
+  const d=drag;if(!d||d.id!==e.pointerId)return;
+  carry(d,e);cancelDrag();
+  if(!d.active||(!d.target&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<3)){select(d.col,d.index);return;}
+  if(d.target&&tryMove(d.col,d.index,Number(d.target.dataset.col)))return;
+  if(motionOK())for(const node of d.nodes)
+    node.animate([{translate:(e.clientX-d.x)+'px '+(e.clientY-d.y)+'px'},{translate:'0px 0px'}],{id:'return',duration:115,easing:'ease-out'});
   status('Сюда нельзя переместить карты.');
-  if(!d.ghost?.isConnected||matchMedia('(prefers-reduced-motion: reduce)').matches){clearGhost(d);return;}
-  const animation=d.ghost.animate([{transform:d.ghost.style.transform},{transform:`translate3d(${d.originX}px,${d.originY}px,0)`}],{duration:160,easing:'ease-out',fill:'forwards'});
-  returning=animation;const finish=()=>{clearGhost(d);if(returning===animation)returning=null;};animation.onfinish=finish;animation.oncancel=finish;
 });
 board.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancelDrag();});
 board.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)cancelDrag();});
@@ -379,7 +404,7 @@ function askNew(mode=game.difficulty){
 $('new').onclick=()=>askNew();
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const mode=Number(b.dataset.mode);if(mode!==game.difficulty)askNew(mode);});
 $('rules').onclick=()=>{
-  modal('<h2>Как играть</h2><p>Соберите восемь последовательностей одной масти, от короля до туза.</p><ul><li>Перемещайте открытую карту на карту на один ранг старше. Масть цели может отличаться.</li><li>Группу карт можно перемещать, если они одной масти и идут по убыванию.</li><li>В пустой столбец можно положить любую допустимую карту или группу.</li><li>Раздача добавляет одну карту в каждый из 10 столбцов, если все они заняты.</li><li>Полная последовательность автоматически убирается с поля.</li></ul><p>Перетаскивайте мышью или пальцем. Можно также нажать на карту, затем на столбец назначения.</p><div class="dialog-actions"><button class="quiet" id="restart">Повторить расклад</button><button class="primary" id="close">Понятно</button></div>');
+  modal('<h2>Как играть</h2><p>Соберите восемь последовательностей одной масти, от короля до туза.</p><ul><li>Перемещайте открытую карту на карту на один ранг старше. Масть цели может отличаться.</li><li>Группу карт можно перемещать, если они одной масти и идут по убыванию.</li><li>В пустой столбец можно положить любую допустимую карту или группу.</li><li>Раздача добавляет по карте в каждый из 10 столбцов. В меню можно запретить раздачу при пустых столбцах.</li><li>Полная последовательность автоматически убирается с поля.</li></ul><p>Перетаскивайте мышью или пальцем. Можно также нажать на карту, затем на столбец назначения.</p><div class="dialog-actions"><button class="quiet" id="restart">Повторить расклад</button><button class="primary" id="close">Понятно</button></div>');
   $('close').onclick=()=>dialog.close();$('restart').onclick=()=>{modal('<h2>Повторить расклад?</h2><p>Все ходы текущей партии будут сброшены.</p><div class="dialog-actions"><button class="quiet" id="cancel">Отмена</button><button class="primary" id="confirm">Повторить</button></div>');$('cancel').onclick=()=>dialog.close();$('confirm').onclick=()=>start(game.difficulty,true);};
 };
 function showWin(){
@@ -396,7 +421,7 @@ let lastTick=Date.now();
 setInterval(()=>{const now=Date.now();if(!document.hidden&&!dialog.open&&game.completed.length<8&&game.moves>0){game.elapsed+=Math.min(2,(now-lastTick)/1000);clock();if(Math.floor(game.elapsed)%5===0)save();}lastTick=now;},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){finishDealing();endCelebration();}save();lastTick=Date.now();});
 window.addEventListener('pagehide',save);
-let resizeTimer;window.addEventListener('resize',()=>{endCelebration();if(dealing){finishDealing(false);render();}clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!drag)render();},100);});
+let resizeTimer;window.addEventListener('resize',()=>{cancelDrag();endCelebration();if(dealing){finishDealing(false);render();}clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!drag)render();},100);});
 document.fonts.ready.then(()=>{if(!dealing&&!celebration&&!drag)render();});
 render();save();if(!restored)animateDealCards(initialDealOrder(game.columns),true);
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});

@@ -312,3 +312,33 @@ main .table{flex:1;min-height:0;padding-bottom:12px}
 .celebrating #new{outline:1px solid #fff4bb;outline-offset:2px}
 .celebrating .table{cursor:pointer}
 .celebrating .foundation-slot.emptied{opacity:.13;animation:none}
+
+/* v0.21: round the silhouette of the robes, leave crowns and sceptres clear. */
+.card .court-k,.card .court-q{
+  mask-image:radial-gradient(ellipse 48% 36% at center,#000 98.5%,transparent 100%),
+    linear-gradient(to right,transparent 15%,black 16% 84%,transparent 85%);
+}
+.card .court-j{inset:5% 10.5%;transform:skewX(-5.3deg)}
+.card .pips.ace:before{content:none}
+.card .pips.ace .pip{width:47%}
+#board .column.exposed>.slot:not(:last-child){visibility:visible}
+#board .column.moving{z-index:120}
+#board .column .card.carried{
+  translate:var(--carry-x) var(--carry-y);will-change:translate;
+  transition:none!important;pointer-events:none;filter:none!important;cursor:grabbing
+}
+#board:has(.moving){cursor:grabbing}
+.stats.muted{visibility:hidden}
+#menu-list{width:min(268px,92vw);max-height:calc(100dvh - 68px);overflow-y:auto}
+.preferences{border-top:1px solid #c9ad6b42;padding:5px 0 0}
+.preferences label{display:flex;align-items:center;gap:11px;padding:10px 12px;font:500 1.03rem/1.18 "Card Garamond",Georgia,serif;cursor:pointer}
+.preferences label:hover{background:#d9bd761b}
+.preferences input{appearance:none;flex:none;width:17px;height:17px;margin:0;border:1px solid #ad9768;border-radius:4px;display:grid;place-items:center}
+.preferences input:checked{background:#e5d09e}
+.preferences input:checked:after{content:"";width:4px;height:9px;transform:translateY(-1px) rotate(43deg);border:solid #24351f;border-width:0 2px 2px 0}
+@media(max-width:540px){#menu-list{position:fixed;top:48px;left:auto;right:9px;transform:none}}
+.card .court-q{
+  mask-image:radial-gradient(ellipse 48% 33% at center,#000 98.5%,transparent 100%),
+    linear-gradient(to bottom,black 0 29%,transparent 30% 70%,black 71% 100%);
+}
+@media(min-height:300px){body:has(.moving){overflow:clip}}
