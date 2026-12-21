@@ -240,13 +240,19 @@ function finishDealing(showFinal=true){
   dealing=null;
   for(const entry of batch.entries){
     if(entry.animation){entry.animation.onfinish=null;entry.animation.cancel();}
-    entry.node.classList.remove('deal-pending');entry.flight.remove();
+    land(entry);
   }
   dealLayer.replaceChildren();board.inert=false;board.removeAttribute('aria-busy');
   // Restore controls to the post-deal state rather than their old state.
   $('stock').disabled=!game.stock.length||game.completed.length===8;
   $('undo').disabled=!history.length;$('hint').disabled=game.completed.length===8;
   if(showFinal)batch.after?.();
+}
+function land(entry){
+  // Paint the face and retire the outline in the same rendering update.
+  entry.node.classList.remove('deal-pending');
+  entry.slot?.classList.remove('awaiting');
+  entry.flight.remove();
 }
 function animateDealCards(order,opening,after=null){
   if(!order.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate){
@@ -270,17 +276,19 @@ function animateDealCards(order,opening,after=null){
       flight.style.width=rect.width+'px';flight.style.height=rect.height+'px';
       const back=document.createElement('div');back.className='card back';
       back.style.setProperty('--top','0px');flight.append(back);
-      const entry={node,flight,animation:null};batch.entries.push(entry);
+      const slot=!opening&&node.dataset.index==='0'?node.previousElementSibling:null;
+      const entry={node,flight,slot,animation:null};batch.entries.push(entry);
+      slot?.classList.add('awaiting');
       node.classList.add('deal-pending');dealLayer.append(flight);
       const sx=source.left+(source.width-rect.width)/2,sy=source.top+(source.height-rect.height)/2;
       const animation=flight.animate([
         {transform:'translate3d('+sx+'px,'+sy+'px,0)',opacity:1},
         {transform:'translate3d('+rect.left+'px,'+rect.top+'px,0)',opacity:1}
-      ],{delay:i*step,duration,easing:'cubic-bezier(.29,.14,.33,1)',fill:'none'});
+      ],{delay:i*step,duration,easing:'cubic-bezier(.29,.14,.33,1)',fill:'forwards'});
       entry.animation=animation;
       animation.onfinish=()=>{
         if(dealing!==batch)return;
-        node.classList.remove('deal-pending');flight.remove();
+        land(entry);
         if(--batch.remaining===0)finishDealing();
       };
     });
@@ -292,12 +300,18 @@ function targetInfo(el){
   if(!c)return null;
   return {col:Number(c.dataset.col),index:button?.classList.contains('card')?Number(button.dataset.index):undefined};
 }
+const returns=new WeakMap();
 function clearCarry(d){
   d?.target?.classList.remove('drop-target');
   if(!d?.nodes)return;
-  d.nodes.forEach(n=>n.classList.remove('carried'));
+  for(const node of d.nodes){
+    node.classList.remove('carried');
+    node.style.removeProperty('translate');
+  }
+  board.classList.remove('grabbing');
+  document.body.classList.remove('carrying');
   d.column.classList.remove('moving','exposed');
-  for(const name of ['--carry-x','--carry-y'])d.column.style.removeProperty(name);
+
 }
 function cancelDrag(){
   const d=drag;drag=null;clearCarry(d);
@@ -314,10 +328,17 @@ board.addEventListener('pointerdown',e=>{
   e.preventDefault();
   d.column=board.children[d.col];
   d.nodes=Array.from(d.column.children).slice(d.index+1);
-  for(const n of d.nodes)n.getAnimations().filter(a=>a.id==="return").forEach(a=>a.cancel());
+  for(const node of d.nodes)returns.get(node)?.cancel();
   d.rect=d.nodes[0].getBoundingClientRect();
   d.targets=Array.from(board.children).filter(c=>legalMove(game,d.col,d.index,+c.dataset.col))
     .map(column=>({column,r:column.lastElementChild.getBoundingClientRect()}));
+  // Prepare compositing on press. The first motion only updates translation.
+  d.column.classList.add('moving');
+  board.classList.add('grabbing');
+  document.body.classList.add('carrying');
+  if(d.index===0)d.column.classList.add('exposed');
+  for(const node of d.nodes)node.classList.add('carried');
+  if(selected||suggestion)d.highlights=board.querySelectorAll('.selected,.hint-source,.hint-target');
 });
 function targetAt(d,dx,dy){
   const {left,top,right,bottom,width,height}=d.rect;
@@ -342,28 +363,32 @@ function carry(d,e){
   if(!d.active){
     if(!(dx||dy)||Math.hypot(dx,dy)<d.threshold)return;
     d.active=true;selected=null;suggestion=null;
-    document.querySelectorAll('.selected,.hint-source,.hint-target').forEach(el=>el.classList.remove('selected','hint-source','hint-target'));
-    d.column.classList.add('moving');
-    if(d.index===0)d.column.classList.add('exposed');
-    d.nodes.forEach(n=>n.classList.add('carried'));
+    d.highlights?.forEach(el=>el.classList.remove('selected','hint-source','hint-target'));
   }
-  d.column.style.setProperty('--carry-x',dx+'px');
-  d.column.style.setProperty('--carry-y',dy+'px');
+  if(dx===d.lastX&&dy===d.lastY)return;
+  d.lastX=dx;d.lastY=dy;
+  const offset=dx+'px '+dy+'px';
+  for(const node of d.nodes)node.style.translate=offset;
   const target=targetAt(d,dx,dy);
   if(target!==d.target){d.target?.classList.remove('drop-target');target?.classList.add('drop-target');d.target=target;}
 }
-board.addEventListener('pointermove',e=>{
+function trackPointer(e){
   if(!drag||drag.id!==e.pointerId)return;
   if(e.pointerType==='mouse'&&!(e.buttons&1)){cancelDrag();return;}
+  if(e.type==='pointerrawupdate')drag.rawTime=e.timeStamp;
+  else if(e.timeStamp<=drag.rawTime)return;
   carry(drag,e);
-});
+}
+board.addEventListener('pointermove',trackPointer,{passive:true});
+if('onpointerrawupdate' in window)board.addEventListener('pointerrawupdate',trackPointer,{passive:true});
+board.addEventListener('dragstart',e=>e.preventDefault());
 board.addEventListener('pointerup',e=>{
   const d=drag;if(!d||d.id!==e.pointerId)return;
   carry(d,e);cancelDrag();
   if(!d.active||(!d.target&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<3)){select(d.col,d.index);return;}
   if(d.target&&tryMove(d.col,d.index,Number(d.target.dataset.col)))return;
   if(motionOK())for(const node of d.nodes)
-    node.animate([{translate:(e.clientX-d.x)+'px '+(e.clientY-d.y)+'px'},{translate:'0px 0px'}],{id:'return',duration:115,easing:'ease-out'});
+    returns.set(node,node.animate([{translate:(e.clientX-d.x)+'px '+(e.clientY-d.y)+'px'},{translate:'0px 0px'}],{id:'return',duration:115,easing:'ease-out'}));
   status('Сюда нельзя переместить карты.');
 });
 board.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancelDrag();});
