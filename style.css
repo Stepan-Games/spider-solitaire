@@ -65,22 +65,22 @@ radial-gradient(ellipse at center,#365466,#142b40)}
   .back:after{inset:31% 27%;box-shadow:0 0 0 1px #d1b279;border:0}
   .back:before{inset:2px}
 }
-.court{inset:5% 14%;border:0;border-radius:2px;background-image:url("court-art.webp");background-size:300% 100%;background-repeat:no-repeat;background-color:#f8efdc}
+.court{inset:5% 14%;border:0;border-radius:2px;background-size:300% 100%;background-repeat:no-repeat;background-color:#f8efdc}
 .court-k{background-position:0 50%}
 .court-q{background-position:50% 50%}
 .court-j{background-position:100% 50%}
 .court>span{display:none}
 @media(max-width:540px){.court{inset:6% 12%}}
 /* Classic vintage v0.3 — original procedural assets */
-.table{--gap:clamp(3px,.9vw,14px);background-color:#354b2b;background-image:url('assets/ornament.svg'),radial-gradient(ellipse at center,transparent 35%,#101b10a0 100%),url('assets/felt.webp');background-size:100% 100%,100% 100%,320px 320px;background-repeat:no-repeat,no-repeat,repeat;border:2px solid #82754b;box-shadow:inset 0 0 0 5px #35472b,inset 0 0 0 6px #9b905b88,inset 0 0 0 12px #35472b55,inset 0 0 0 13px #9b905b55,0 12px 30px #0005;padding:clamp(12px,2.4vw,36px)}
-.topbar{padding-block:10px}.brand-mark{width:34px;height:34px;font-size:23px}.brand p{display:none}main{padding-top:10px}.gamebar{margin-bottom:10px}.table-top{border:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--gap);padding:0;margin-bottom:clamp(12px,1.8vw,28px);align-items:start}.stock-area{grid-column:1;display:block}.foundation-area{grid-column:3/11;display:block}.table-label{display:none}.stock{width:100%;height:auto;aspect-ratio:.66}.stock-cards{inset:0}.stock .back{left:0}.stock-count{right:3px;bottom:3px}#foundation{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--gap)}.foundation-slot{height:auto;aspect-ratio:.66;background:#d7dfbd14;border:1px solid #d5dfb31a;color:#c7d0ac65;font-size:clamp(18px,5vw,85px);position:relative}.foundation-slot.done{background:radial-gradient(ellipse,#f8f2de 45%,#c9ad77);color:#171711}.foundation-slot.done.red{color:#982a2a}.foundation-slot.done>.suit-icon{width:40%;height:40%;background-color:currentColor}.foundation-ace{position:absolute;top:3%;left:5%;font:bold clamp(12px,2vw,28px) Georgia}.card,.slot{aspect-ratio:.66}.card:not(.back){background:radial-gradient(ellipse at 48% 48%,#faf5e4 15%,#f0e5c7 62%,#d1b582 100%);color:#151510;border:1px solid #e0cba2;box-shadow:0 2px 3px #111b12a0,inset 0 0 3px #a38a58;isolation:isolate}.card.red{color:#a1272e}.card .corner{font-family:Georgia,serif;font-weight:600;letter-spacing:-.08em;gap:2px;font-size:clamp(9px,20cqw,26px)}.card .corner b{display:inline-flex;width:.65em;height:.8em}.suit-icon{display:inline-block;width:100%;height:100%;background:currentColor;mask:var(--suit) center/contain no-repeat;-webkit-mask:var(--suit) center/contain no-repeat}.suit-spade{--suit:url('assets/spade.svg')}.suit-heart{--suit:url('assets/heart.svg')}.suit-club{--suit:url('assets/club.svg')}.suit-diamond{--suit:url('assets/diamond.svg')}.pip{width:29%;aspect-ratio:1;display:block;font-size:0}.pips{inset:4% 5%}.pips.ace{background:url('assets/ace.svg') center/59% auto no-repeat}.pips.ace .pip{width:35%}.back{background:#d9c39b url('assets/back.svg') center/100% 100% no-repeat;border:2px solid #d9c39b}.back:before,.back:after{display:none}.card.drag-source{visibility:hidden;opacity:1}.drag-ghost{z-index:10000;isolation:isolate}.drag-ghost .card{visibility:visible;opacity:1}.card:active{transform:none!important}.column{isolation:isolate}.bottom{border-top-color:#a59b6540}.slot{border-color:#c3ca9c35;color:#c3ca9c30}
+.table{--gap:clamp(3px,.9vw,14px);background-color:#354b2b;background-image:url('assets/ui/ornament.svg?v=17.0'),radial-gradient(ellipse at center,transparent 35%,#101b10a0 100%),url('assets/textures/felt-fabric034.webp');background-size:100% 100%,100% 100%,320px 320px;background-repeat:no-repeat,no-repeat,repeat;border:2px solid #82754b;box-shadow:inset 0 0 0 5px #35472b,inset 0 0 0 6px #9b905b88,inset 0 0 0 12px #35472b55,inset 0 0 0 13px #9b905b55,0 12px 30px #0005;padding:clamp(12px,2.4vw,36px)}
+.topbar{padding-block:10px}.brand-mark{width:34px;height:34px;font-size:23px}.brand p{display:none}main{padding-top:10px}.gamebar{margin-bottom:10px}.table-top{border:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--gap);padding:0;margin-bottom:clamp(12px,1.8vw,28px);align-items:start}.stock-area{grid-column:1;display:block}.foundation-area{grid-column:3/11;display:block}.table-label{display:none}.stock{width:100%;height:auto;aspect-ratio:.66}.stock-cards{inset:0}.stock .back{left:0}.stock-count{right:3px;bottom:3px}#foundation{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--gap)}.foundation-slot{height:auto;aspect-ratio:.66;background:#d7dfbd14;border:1px solid #d5dfb31a;color:#c7d0ac65;font-size:clamp(18px,5vw,85px);position:relative}.foundation-slot.done{background:radial-gradient(ellipse,#f8f2de 45%,#c9ad77);color:#171711}.foundation-slot.done.red{color:#982a2a}.foundation-slot.done>.suit-icon{width:40%;height:40%;background-color:currentColor}.foundation-ace{position:absolute;top:3%;left:5%;font:bold clamp(12px,2vw,28px) Georgia}.card,.slot{aspect-ratio:.66}.card:not(.back){background:radial-gradient(ellipse at 48% 48%,#faf5e4 15%,#f0e5c7 62%,#d1b582 100%);color:#151510;border:1px solid #e0cba2;box-shadow:0 2px 3px #111b12a0,inset 0 0 3px #a38a58;isolation:isolate}.card.red{color:#a1272e}.card .corner{font-family:Georgia,serif;font-weight:600;letter-spacing:-.08em;gap:2px;font-size:clamp(9px,20cqw,26px)}.card .corner b{display:inline-flex;width:.65em;height:.8em}.suit-icon{display:inline-block;width:100%;height:100%;background:currentColor;mask:var(--suit) center/contain no-repeat;-webkit-mask:var(--suit) center/contain no-repeat}.suit-spade{--suit:url('assets/cards/spade.svg')}.suit-heart{--suit:url('assets/cards/heart.svg')}.suit-club{--suit:url('assets/cards/club.svg')}.suit-diamond{--suit:url('assets/cards/diamond.svg')}.pip{width:29%;aspect-ratio:1;display:block;font-size:0}.pips{inset:4% 5%}.pips.ace{background:url('assets/cards/ace.svg') center/59% auto no-repeat}.pips.ace .pip{width:35%}.back{background:#d9c39b url('assets/cards/back.svg?v=19.0') center/100% 100% no-repeat;border:2px solid #d9c39b}.back:before,.back:after{display:none}.card.drag-source{visibility:hidden;opacity:1}.drag-ghost{z-index:10000;isolation:isolate}.drag-ghost .card{visibility:visible;opacity:1}.card:active{transform:none!important}.column{isolation:isolate}.bottom{border-top-color:#a59b6540}.slot{border-color:#c3ca9c35;color:#c3ca9c30}
 @media(max-width:540px){.table{padding:9px 5px}.table-top{padding:0;gap:var(--gap)}.card .corner{font-size:clamp(7px,22cqw,13px);gap:0}.back{border-width:1px}.foundation-slot{font-size:20px}.stock-count{font-size:9px;min-width:14px;height:14px}.pips{inset:7% 3%}}
 /* v0.4: full-table composition and original engraved deck */
-body{background:#4c4130 url('assets/wood.webp') repeat;color:#eee6d4}
-.topbar{max-width:none;padding:6px 3.2%;background:#191c16e8;border:0}.brand h1{font-family:Georgia,serif;font-weight:normal;letter-spacing:0}.brand-mark{width:28px;height:28px;border-radius:4px}.top-actions .primary,.top-actions .quiet{min-height:32px;border-radius:4px}main{max-width:none;padding:8px 3.2% 0}.gamebar{margin-bottom:8px}.difficulty{border-radius:4px;background:#1a2119b0}.difficulty button{padding:5px 12px;border-radius:3px}.stats{background:#1a2119b0;padding:4px 12px;border-radius:4px}.stats strong{font-size:1rem}.stats span{color:#d5c9ab}.table{--gap:clamp(3px,.9vw,14px);padding:clamp(10px,1.8vw,28px) clamp(8px,5.3vw,82px);min-height:calc(100dvh - 145px);border:1px solid #6c7042;border-radius:20px;background-color:#344b32;background-image:url('assets/ornament.svg'),radial-gradient(ellipse at 48% 32%,#75905a12,transparent 55%,#111b1190),url('assets/felt.webp');background-size:100% 100%,100% 100%,420px 420px;box-shadow:inset 0 0 0 10px #364d3266,inset 0 0 0 11px #a99a5966,inset 0 0 0 16px #364d3244,inset 0 0 0 17px #a99a5944,0 5px 12px #0008}.table-top{margin-bottom:clamp(12px,1.65vw,25px)}.card:not(.back),.foundation-slot.done{background:#f4ead1 url('assets/paper.webp') center/100% 100% no-repeat;border:1px solid #e5d1a5;box-shadow:0 1px 2px #15190e80,inset 0 0 2px #fff9e0}.card:not(.back){color:#11110e;border-radius:5px}.card.red{color:#a32229}.card .corner{font-family:'Arial Narrow','Liberation Sans Narrow',Arial,sans-serif;font-stretch:condensed;font-weight:600;letter-spacing:-.08em;display:flex;flex-direction:column;align-items:center;gap:0;line-height:.9;left:3.5%;top:4%;font-size:clamp(8px,20cqw,26px)}.card .corner b{width:.48em;height:.52em}.card .corner.bottom-corner{right:3.5%;bottom:4%;left:auto;top:auto}.pips{inset:2% 3%}.pip{width:25%;aspect-ratio:1}.pips.ace .pip{width:27%}.pips.ace{background-size:53% auto}.court{inset:4% 9%;background-color:transparent}.back{border:1px solid #d5bc8b;border-radius:5px}.foundation-slot{background:#dce1ce19;border:0;color:#d4dfca66;font-family:Georgia,serif;font-size:clamp(18px,7vw,100px)}.slot{border:1px solid #b9c3a32b;color:#b9c3a32b}.bottom{background:linear-gradient(#30322a,#11130f);border:1px solid #77705b66;border-radius:5px;padding:7px 12px;margin:10px 0 0}.tool{border:0;background:transparent;min-height:36px;border-radius:4px}.tool span{color:#d6c18d;font-size:1.6rem}footer{padding:5px 0;color:#e0d4b8}.drag-ghost .card{opacity:1!important;visibility:visible!important}.card.drag-source{visibility:hidden!important;opacity:1!important}
+body{color:#eee6d4}
+.topbar{max-width:none;padding:6px 3.2%;background:#191c16e8;border:0}.brand h1{font-family:Georgia,serif;font-weight:normal;letter-spacing:0}.brand-mark{width:28px;height:28px;border-radius:4px}.top-actions .primary,.top-actions .quiet{min-height:32px;border-radius:4px}main{max-width:none;padding:8px 3.2% 0}.gamebar{margin-bottom:8px}.difficulty{border-radius:4px;background:#1a2119b0}.difficulty button{padding:5px 12px;border-radius:3px}.stats{background:#1a2119b0;padding:4px 12px;border-radius:4px}.stats strong{font-size:1rem}.stats span{color:#d5c9ab}.table{--gap:clamp(3px,.9vw,14px);padding:clamp(10px,1.8vw,28px) clamp(8px,5.3vw,82px);min-height:calc(100dvh - 145px);border:1px solid #6c7042;border-radius:20px;background-color:#344b32;background-image:url('assets/ui/ornament.svg?v=17.0'),radial-gradient(ellipse at 48% 32%,#75905a12,transparent 55%,#111b1190),url('assets/textures/felt-fabric034.webp');background-size:100% 100%,100% 100%,420px 420px;box-shadow:inset 0 0 0 10px #364d3266,inset 0 0 0 11px #a99a5966,inset 0 0 0 16px #364d3244,inset 0 0 0 17px #a99a5944,0 5px 12px #0008}.table-top{margin-bottom:clamp(12px,1.65vw,25px)}.card:not(.back),.foundation-slot.done{background:#f4ead1 url('assets/textures/paper.webp') center/100% 100% no-repeat;border:1px solid #e5d1a5;box-shadow:0 1px 2px #15190e80,inset 0 0 2px #fff9e0}.card:not(.back){color:#11110e;border-radius:5px}.card.red{color:#a32229}.card .corner{font-family:'Arial Narrow','Liberation Sans Narrow',Arial,sans-serif;font-stretch:normal;font-weight:600;letter-spacing:-.08em;display:flex;flex-direction:column;align-items:center;gap:0;line-height:.9;left:3.5%;top:4%;font-size:clamp(8px,20cqw,26px)}.card .corner b{width:.48em;height:.52em}.card .corner.bottom-corner{right:3.5%;bottom:4%;left:auto;top:auto}.pips{inset:2% 3%}.pip{width:25%;aspect-ratio:1}.pips.ace .pip{width:27%}.pips.ace{background-size:53% auto}.court{inset:4% 9%;background-color:transparent}.back{border:1px solid #d5bc8b;border-radius:5px}.foundation-slot{background:#dce1ce19;border:0;color:#d4dfca66;font-family:Georgia,serif;font-size:clamp(18px,7vw,100px)}.slot{border:1px solid #b9c3a32b;color:#b9c3a32b}.bottom{background:linear-gradient(#30322a,#11130f);border:1px solid #77705b66;border-radius:5px;padding:7px 12px;margin:10px 0 0}.tool{border:0;background:transparent;min-height:36px;border-radius:4px}.tool span{color:#d6c18d;font-size:1.6rem}footer{padding:5px 0;color:#e0d4b8}.drag-ghost .card{opacity:1!important;visibility:visible!important}.card.drag-source{visibility:hidden!important;opacity:1!important}
 @media(max-width:540px){main{padding:5px 3px}.table{padding:10px 5px;border-radius:8px;box-shadow:inset 0 0 0 2px #a99a5955}.card .corner{font-size:clamp(6px,22cqw,13px)}.stats{padding:3px}.bottom{padding:5px}.foundation-slot{font-size:20px}.card:not(.back),.back{border-radius:3px}}
 /* v0.5 — fine woven felt and engraved card details */
-.table{background-size:100% 100%,100% 100%,512px 512px;background-image:url('assets/ornament.svg'),radial-gradient(ellipse at 48% 28%,#a1a46a0d,transparent 65%,#111b1155),url('assets/felt.webp');box-shadow:inset 0 0 0 9px #34482c55,inset 0 0 0 10px #b1a36a77,inset 0 0 0 15px #34482c44,inset 0 0 0 16px #b1a36a44,0 4px 10px #0007}.card .corner{font-family:'Liberation Sans Narrow','Arial Narrow',Georgia,serif;font-weight:400;letter-spacing:-.07em;transform:scaleX(.82);transform-origin:left top;top:3%;z-index:2}.card .corner.bottom-corner{transform:rotate(180deg) scaleX(.82);transform-origin:center;bottom:3%}.card .corner b{width:.58em;height:.62em}.pips{inset:1% 3%}.pip{width:26%}.court{inset:3% 8%;border:0;border-radius:0;mix-blend-mode:multiply}.card:not(.back){box-shadow:0 1px 2px #17200d77,inset 0 0 1px #fff9e0}.card.red:not(.back){color:#a32229}.foundation-slot{background:#dce1ce15}.bottom{margin-top:5px}.stock:disabled{opacity:.65}.stock-count{display:none}
+.table{background-size:100% 100%,100% 100%,512px 512px;background-image:url('assets/ui/ornament.svg?v=17.0'),radial-gradient(ellipse at 48% 28%,#a1a46a0d,transparent 65%,#111b1155),url('assets/textures/felt-fabric034.webp');box-shadow:inset 0 0 0 9px #34482c55,inset 0 0 0 10px #b1a36a77,inset 0 0 0 15px #34482c44,inset 0 0 0 16px #b1a36a44,0 4px 10px #0007}.card .corner{font-family:'Liberation Sans Narrow','Arial Narrow',Georgia,serif;font-weight:400;letter-spacing:-.07em;transform-origin:left top;top:3%;z-index:2}.card .corner.bottom-corner{transform:rotate(180deg);transform-origin:center;bottom:3%}.card .corner b{width:.58em;height:.62em}.pips{inset:1% 3%}.pip{width:26%}.court{inset:3% 8%;border:0;border-radius:0;mix-blend-mode:multiply}.card:not(.back){box-shadow:0 1px 2px #17200d77,inset 0 0 1px #fff9e0}.card.red:not(.back){color:#a32229}.foundation-slot{background:#dce1ce15}.bottom{margin-top:5px}.stock:disabled{opacity:.65}.stock-count{display:none}
 @media(min-width:541px){.topbar{padding-block:3px}.gamebar{margin-bottom:5px}.stats{padding-block:2px}.table{padding-top:16px;padding-bottom:8px;min-height:calc(100dvh - 112px)}.table-top{margin-bottom:16px}footer{display:none}.bottom{position:sticky;bottom:0;z-index:20}.tool{min-height:30px}.bottom p{font-size:.75rem}}
 /* v0.6 — restrained antique typography and diffuse valid-drop light */
 :root{font-family:Georgia,'Palatino Linotype','Book Antiqua',serif;color:#e8ddc1}
@@ -91,18 +91,18 @@ body{background:#4c4130 url('assets/wood.webp') repeat;color:#eee6d4}
 .quiet,.tool{color:#e1d3b0;background:transparent;border:1px solid transparent;text-shadow:0 1px 2px #000}
 .quiet:hover,.tool:hover{background:#d6bd7820;border-color:#c4aa6840}
 .tool span{color:#cbb681}.stats span,.bottom p{font-family:inherit}.stats strong{font-size:1.12rem}
-.card:not(.back),.foundation-slot.done{background:#ebdcb8 url('assets/paper.webp?v=7') center/100% 100% no-repeat;border-color:#d5c29a}
-.card .corner{font-family:'Times New Roman',Georgia,serif;font-weight:normal;letter-spacing:-.08em;transform:scaleX(.82);line-height:.95}
-.card .corner.bottom-corner{transform:rotate(180deg) scaleX(.82)}
+.card:not(.back),.foundation-slot.done{background:#ebdcb8 url('assets/textures/paper.webp?v=7') center/100% 100% no-repeat;border-color:#d5c29a}
+.card .corner{font-family:'Times New Roman',Georgia,serif;font-weight:normal;letter-spacing:-.08em;line-height:.95}
+.card .corner.bottom-corner{transform:rotate(180deg)}
 .pips.ace{background:none}.pips.ace .pip{width:37%}
-.court{background-image:url('assets/court-transparent.webp');background-color:transparent;mix-blend-mode:multiply}
+.court{background-image:url('assets/cards/court-sg19.webp');background-color:transparent;mix-blend-mode:multiply}
 .card.selected,.card.hint-source{outline:none;box-shadow:0 0 12px 4px #f4df9b65,0 2px 3px #0005;filter:brightness(1.035)}
 .column .slot,.column .card:last-child{transition:box-shadow .18s ease,filter .18s ease}
 .column.drop-target .slot,.column.drop-target .card:last-child,.column.hint-target .slot,.column.hint-target .card:last-child{outline:none!important;box-shadow:0 0 13px 5px #f5df9b66,0 0 25px 10px #f5df9b25;filter:brightness(1.045)}
 @media(prefers-reduced-motion:reduce){.column .slot,.column .card:last-child{transition:none}}
 
 /* v0.7 — immediate pointer capture and quiet materials */
-.card .corner{font-weight:500;-webkit-text-stroke:.13px currentColor}
+.card .corner{font-weight:500;-webkit-text-stroke:0}
 .card:not(.back),.foundation-slot.done{background-size:100% 100%}
 .card:not(:disabled):active{transform:none}
 .drag-ghost{left:0;top:0;filter:drop-shadow(0 3px 4px #0005);will-change:transform;container-type:inline-size}
@@ -113,10 +113,202 @@ body{background:#4c4130 url('assets/wood.webp') repeat;color:#eee6d4}
 @media(prefers-reduced-motion:reduce){.column .card:last-child,.column .slot:last-child{transition:none}}
 
 /* v0.8 — fine material grain and translucent empty places */
-body{background-image:url('assets/wood.webp?v=8');background-size:768px 768px;background-repeat:repeat}
-.table{background-image:url('assets/ornament.svg'),radial-gradient(ellipse at 48% 28%,#a1a46a0d,transparent 65%,#111b1155),url('assets/felt.webp?v=8');background-size:100% 100%,100% 100%,768px 768px}
-.card:not(.back),.foundation-slot.done{background-image:url('assets/paper.webp?v=8')}
-.card .corner{-webkit-text-stroke:.22px currentColor}
+
+.table{background-image:url('assets/ui/ornament.svg?v=17.0'),radial-gradient(ellipse at 48% 28%,#a1a46a0d,transparent 65%,#111b1155),url('assets/textures/felt-fabric034.webp');background-size:100% 100%,100% 100%,768px 768px}
+.card:not(.back),.foundation-slot.done{background-image:url('assets/textures/paper.webp?v=8')}
+.card .corner{-webkit-text-stroke:0}
 .column .slot,.empty-stock{background:rgba(207,222,182,.075);border:1px solid rgba(204,218,180,.14);color:rgba(210,225,192,.20);box-shadow:inset 0 0 9px rgba(13,30,15,.10);appearance:none;-webkit-appearance:none}
 .stock:disabled{opacity:1}
 .column.drop-target .slot:last-child,.column.hint-target .slot:last-child{box-shadow:0 0 9px 3px #f4e7c56b,0 0 18px 5px #f4e7c529}
+
+/* v0.9: clipped viewport overlay, stable scrollbar and actual translucent slots */
+html{scrollbar-gutter:auto;overflow-x:clip;overflow-anchor:none}
+body{overflow-x:clip;}
+.table{background-image:url('assets/ui/ornament.svg?v=17.0'),radial-gradient(ellipse at 48% 28%,#a1a46a0d,transparent 65%,#111b1155),url('assets/textures/felt-fabric034.webp');background-size:100% 100%,100% 100%,640px 640px;image-rendering:auto}
+#drag-layer{position:fixed;inset:0;overflow:hidden;overflow:clip;contain:strict;pointer-events:none;z-index:10000}
+#drag-layer .drag-ghost{position:absolute}
+#board .column > .slot,.stock .empty-stock{background:rgba(207,222,182,.065)!important;background-image:none!important;border:1px solid rgba(204,218,180,.14);color:rgba(210,225,192,.20);appearance:none;opacity:1;}
+#board .column > .slot:not(:last-child){visibility:hidden}
+#board .column > .slot:last-child{cursor:pointer}
+
+/* v0.10: photographic color maps, local WebP */
+
+.table{background-size:100% 100%,100% 100%,760px 760px}
+
+/* v0.11: single photographic surface, no tiled seams */
+
+
+html{background:#59402b;}
+body{background:none;isolation:isolate;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#59402b url('assets/textures/dark-wood-v16.webp') center/cover no-repeat;}
+:root{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;}
+.brand h1{font-family:"Cormorant Garamond","Palatino Linotype",Georgia,serif;font-weight:600;letter-spacing:.015em;}
+.primary,.quiet,.tool,.difficulty button{font-weight:500;letter-spacing:.015em;}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,5.4rem));gap:8px;flex:none;justify-content:center;}
+.stats>div{min-width:0;width:100%;align-items:center;text-align:center;flex-direction:column;gap:2px;}
+.stats strong{display:block;width:100%;white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums lining-nums;font-weight:500;letter-spacing:0;line-height:1.15;overflow:hidden;text-overflow:ellipsis;}
+@media(max-width:540px){.stats{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}.stats>div{flex-direction:column;}.stats strong{font-size:.95rem;}}
+
+/* v0.14 — audited local typography: natural card indices, no synthetic compression */
+@font-face{font-family:"Card Garamond";src:url("assets/fonts/EBGaramond-Medium.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap;}
+@font-face{font-family:"Title Garamond";src:url("assets/fonts/CormorantGaramond-SemiBold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap;}
+@font-face{font-family:"Interface Serif";src:url("assets/fonts/PTSerif-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap;}
+@font-face{font-family:"Interface Serif";src:url("assets/fonts/PTSerif-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap;}
+:root{font-family:"Interface Serif",Georgia,serif;font-synthesis:none;}
+.brand h1,dialog h2{font-family:"Title Garamond",Georgia,serif;font-weight:600;}
+.primary,.quiet,.tool,.difficulty button{font-weight:400;}
+.stats strong{font-family:"Interface Serif",Georgia,serif;font-weight:700;font-variant-numeric:tabular-nums lining-nums;}
+.card .corner,.card[data-rank="11"] .corner{font-family:"Card Garamond",Georgia,serif;font-weight:500;font-stretch:normal;letter-spacing:0;transform:none;-webkit-text-stroke:0;font-variant-numeric:lining-nums;}
+.card .corner.bottom-corner,.card[data-rank="11"] .corner.bottom-corner{transform:rotate(180deg);}
+.foundation-ace{font-family:"Card Garamond",Georgia,serif;font-weight:500;}
+
+/* v0.15 — optical spacing for ten, antique dialogue and transform-only dealing.
+   The accepted v0.13 EB Garamond Medium outlines are used without modification. */
+.card[data-rank="10"] .pips{inset:0}
+.card[data-rank="10"] .pip{width:22%}
+.card[data-rank="10"] .corner{font-size:min(18cqw,26px)}
+.bottom #status{
+  font-family:"Card Garamond",Georgia,serif;font-weight:500;
+  font-size:.875rem;line-height:1.2;letter-spacing:.015em;color:#e3d8bd;
+}
+@media(max-width:540px){.bottom #status{font-size:.8rem;line-height:1.3}}
+dialog{
+  width:min(440px,calc(100vw - 32px));max-width:calc(100vw - 32px);
+  padding:28px 30px 26px;border-radius:8px;
+  background:linear-gradient(160deg,#30382b,#1b251e 66%,#19221a);
+  border:1px solid #aa9564;color:#f0e2bd;
+  box-shadow:inset 0 0 0 3px #1a211a,inset 0 0 0 4px #a28b5655,0 16px 48px #0009;
+  font-family:"Card Garamond",Georgia,serif;font-weight:500;
+}
+dialog::backdrop{background:#121c16a8;backdrop-filter:blur(2px)}
+dialog h2{font-size:1.95rem;line-height:1.08;letter-spacing:.012em;color:#f5e6c6;margin:0 0 14px}
+dialog p,dialog li{font-family:"Card Garamond",Georgia,serif;font-size:1.06rem;line-height:1.42;color:#ddd2b9}
+dialog p{margin:0 0 12px}
+dialog .new-game-mode{font-size:1.14rem;color:#e9d8a9;margin-bottom:8px}
+dialog .dialog-actions{border-top:1px solid #ac946149;padding-top:16px;margin-top:20px;gap:12px}
+dialog .dialog-actions button{min-width:100px;min-height:40px;border-radius:4px;
+  font-family:"Card Garamond",Georgia,serif;font-weight:500;font-size:1.06rem;letter-spacing:.015em}
+dialog .quiet{border:1px solid #a68a545e;color:#e4d7b4;background:#d6bd7809}
+dialog .primary{border-color:#b99a61;background:linear-gradient(#eddeb6,#cbb17c);color:#322a1b}
+dialog button:focus-visible{outline:2px solid #c9b17c;outline-offset:3px}
+@media(max-width:540px){
+  dialog{padding:22px 18px 20px}
+  dialog h2{font-size:1.75rem}
+  dialog .dialog-actions{flex-wrap:wrap;gap:8px}
+  dialog .dialog-actions button{min-width:0;flex:1}
+}
+/* An isolated fixed overlay; never participates in layout or hit testing. */
+#deal-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;overflow:clip;contain:strict;pointer-events:none}
+.deal-flight{position:absolute;left:0;top:0;opacity:0;pointer-events:none;will-change:transform}
+.deal-flight .card{width:100%;height:100%;left:0;top:0;transition:none!important;pointer-events:none}
+.card.deal-pending{visibility:hidden!important}
+
+/* v0.16 — calm photographic materials, no geometry or interaction changes.
+   One continuous wood photo, restrained local color grading, no tiled panels. */
+body::before{
+  background-color:#4b392b;
+  background-image:
+    linear-gradient(180deg,rgba(78,60,44,.50),rgba(67,50,37,.58)),
+    url('assets/textures/dark-wood-v16.webp');
+  background-size:100% 100%,cover;
+  background-position:center,center;
+  background-repeat:no-repeat,no-repeat;
+}
+html{background-color:#4b392b}
+/* A single real Fabric034 image and a neutral green overlay reduce contrast.
+   Keep the approved ornament, border, inner shadows and board geometry. */
+.table{
+  background-color:#3a5231;
+  background-image:
+    url('assets/ui/ornament.svg?v=17.0'),
+    radial-gradient(ellipse at 48% 30%,rgba(124,148,101,.08),transparent 58%,rgba(19,29,18,.18) 100%),
+    linear-gradient(rgba(58,82,49,.58),rgba(58,82,49,.58)),
+    url('assets/textures/felt-fabric034.webp');
+  background-size:100% 100%,100% 100%,100% 100%,cover;
+  background-position:center,center,center,center;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat;
+  image-rendering:auto;
+}
+/* 14px -> 16px, same approved EB Garamond Medium. Mobile rules are unchanged. */
+@media(min-width:541px){
+  .bottom #status{font-size:1rem;line-height:1.05}
+}
+
+/* Game actions stay tucked inside a single disclosure in the header. */
+.game-menu{position:relative;z-index:100}
+#menu-trigger[aria-expanded=true]{background:#d6bd781c;border-color:#c4aa684f}
+#menu-list{
+  position:absolute;right:0;top:calc(100% + 7px);width:188px;padding:7px;
+  background:linear-gradient(145deg,#293729,#17251c);
+  border:1px solid #aa9564;border-radius:6px;color:#eddfbd;
+  box-shadow:inset 0 0 0 3px #1a211a,inset 0 0 0 4px #a28b5655,0 6px 18px #0006;
+}
+#menu-list button{
+  display:block;width:100%;text-align:left;background:none;border-radius:3px;
+  padding:10px 14px;font:500 1.08rem/1.2 "Card Garamond",Georgia,serif;
+}
+#menu-list button:first-child{border-bottom:1px solid #c9ad6b42}
+#menu-list button:enabled:is(:hover,:focus-visible){background:#d9bd761b;color:#fff0c8}
+#menu-list button:focus-visible{outline:1px solid #c9b17c;outline-offset:-1px}
+@media(max-width:540px){#menu-list{right:auto;left:50%;transform:translateX(-50%)}}
+
+/* No toolbar over the bottom cards. The live region stays in the accessibility tree. */
+.table .bottom{
+  position:fixed;inset:auto 0 max(36px,env(safe-area-inset-bottom)) 0;
+  display:flex;align-items:center;justify-content:center;pointer-events:none;
+  background:none;border:0;box-shadow:none;padding:0;margin:0;
+}
+.bottom #status{
+  width:fit-content;max-width:min(86vw,32rem);margin:0;padding:9px 23px;
+  background:linear-gradient(#172d1bd9,#142918ed),url('assets/textures/felt-fabric034.webp') center/cover;
+  color:#eee0bc;border:1px solid #c4a86a87;border-radius:6px;
+  box-shadow:0 2px 6px #10190b44,inset 0 0 0 2px #19271888,inset 0 0 0 3px #b8a26933;
+  line-height:1.26;text-align:center;text-shadow:0 1px 2px #101d12;
+  opacity:0;transition:opacity .32s ease;user-select:none;
+}
+.bottom #status.show{opacity:1;transition-duration:.12s}
+@media(prefers-reduced-motion:reduce){.bottom #status{transition:none}}
+
+/* v0.20. Reserve the actual remaining height for the tableau. */
+body{height:100dvh;display:flex;flex-direction:column}
+.topbar,main{width:100%;margin:0 auto}
+.topbar,.gamebar,.table-top{flex:none}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:7px}
+main .table{flex:1;min-height:0;padding-bottom:12px}
+#board{min-height:0}
+.column{padding-bottom:0}
+.table-top,#board{width:100%;align-self:center;max-width:var(--play-width,100%)}
+.stats,.difficulty{border-radius:10px}
+.difficulty button,.difficulty button[aria-pressed=true],#new,#menu-trigger{border-radius:7px}
+.difficulty button,#menu-list button,.stats span,#new,#menu-trigger,dialog .dialog-actions button{
+ font-family:"Title Garamond",Georgia,serif;font-weight:600;letter-spacing:.025em
+}
+.stats span{font-size:.94rem;line-height:1}
+.difficulty button,#new,#menu-trigger{font-size:1.13rem;line-height:1.12}
+#new{white-space:nowrap}
+.card .corner{width:.68em;white-space:nowrap}
+.card[data-rank="10"] .corner{width:1em;font-size:min(17cqw,24px);letter-spacing:-.04em}
+.card .corner b{align-self:flex-start;margin-left:clamp(2.04px,6.8cqw,8.84px);transform:translateX(-50%)}
+.card[data-rank="10"] .pip{width:21.5%}
+.card .pips.ace .pip{width:42%}
+.card .pips.ace:before{content:"";position:absolute;inset:0;background:url("assets/cards/ace.svg") center/76% auto no-repeat;opacity:.65}
+.card.red .pips.ace:before{filter:sepia(1) saturate(3);opacity:.56}
+@media(max-width:720px){
+ .gamebar{gap:4px}.difficulty button{padding:5px 7px;font-size:1rem}
+ .stats{gap:3px;padding:3px 5px;grid-template-columns:repeat(3,minmax(0,4.2rem))}
+ .stats strong{font-size:.95rem}#new,#menu-trigger{font-size:1rem;padding-inline:9px}
+}
+@media(max-width:540px){.stats{grid-template-columns:repeat(3,1fr)}.stats span{font-size:.8rem}}
+@media(max-height:560px){
+ .brand p{display:none}.topbar{padding-block:3px}.gamebar{margin-bottom:3px}
+ main{padding-block:2px}.table-top{margin-bottom:6px}main .table{padding-block:5px}
+ .stats>div{gap:0}.stats strong,.stats span{font-size:.8rem}
+}
+@media(max-height:300px){body{min-height:300px}}
+#deal-layer .deal-flight .card{margin:0;transform:none;box-shadow:0 2px 4px #19160940}
+.deal-flight.collect,.deal-flight.fall{opacity:1;transform-origin:center}
+@keyframes softGold{from{box-shadow:0 0 0 1px #ffefac70,0 0 5px #ffe59944}to{box-shadow:0 0 0 2px #f7dda491,0 0 16px #f9db875e}}
+.celebrating .foundation-slot.done,.celebrating #new{animation:softGold 1.15s ease-in-out infinite alternate}
+.celebrating #new{outline:1px solid #fff4bb;outline-offset:2px}
+.celebrating .table{cursor:pointer}
+.celebrating .foundation-slot.emptied{opacity:.13;animation:none}

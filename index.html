@@ -3,12 +3,23 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102f29"><meta name="description" content="Играйте в классический пасьянс Паук с одной, двумя или четырьмя мастями.">
-<title>Паук — пасьянс</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=8">
+<title>Паук — пасьянс</title><link rel="icon" href="assets/ui/icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=20.0">
+<link rel="preload" href="assets/fonts/EBGaramond-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/CormorantGaramond-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PTSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PTSerif-Bold.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><div class="brand-mark">♠</div><div><h1>Паук<span>.</span></h1><p>Классический пасьянс</p></div></div>
-  <div class="top-actions"><button id="rules" class="quiet" type="button" aria-label="Правила игры"><span class="circle">?</span><span class="desktop-label">Правила</span></button><button id="new" class="primary" type="button"><span class="plus">+</span> Новая игра</button></div>
+  <div class="top-actions"><div class="game-menu" id="game-menu">
+    <button class="quiet" id="menu-trigger" aria-expanded="false" aria-controls="menu-list" type="button" aria-label="Меню"><svg aria-hidden="true" width="17" height="14" viewBox="0 0 18 14"><path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="desktop-label">Меню</span></button>
+    <div id="menu-list" role="group" aria-label="Действия в игре" hidden>
+      <button id="rules" type="button">Правила игры</button>
+      <button id="hint" type="button">Подсказка</button>
+      <button id="undo" type="button">Отменить ход</button>
+    </div>
+  </div><button id="new" class="primary" type="button">Новая игра</button></div>
 </header>
 <main>
   <div class="gamebar">
@@ -21,10 +32,12 @@
       <div class="foundation-area"><div id="foundation" aria-label="Собранные масти"></div><div class="table-label progress"><strong id="progress">0 / 8</strong><small>Собрано</small></div></div>
     </div>
     <div id="board" aria-label="Десять столбцов карт"></div>
-    <div class="bottom"><p id="status" role="status" aria-live="polite">Перетащите карты или выберите их нажатием.</p><div class="toolbar"><button id="undo" class="tool" aria-label="Отменить ход"><span>↶</span> Отмена</button><button id="hint" class="tool" aria-label="Подсказка"><span>✧</span> Подсказка</button></div></div>
+    <div class="bottom"><p id="status" role="status" aria-live="polite" aria-atomic="true"></p></div>
   </section>
   <footer><span><i></i><span id="save-status">Партия сохраняется автоматически</span></span><span>Пасьянс Паук · 104 карты</span></footer>
 </main>
 <dialog id="dialog"><div id="dialog-content"></div></dialog>
-<script type="module" src="app.mjs?v=8"></script>
+<div id="drag-layer" aria-hidden="true"></div>
+<div id="deal-layer" aria-hidden="true"></div>
+<script type="module" src="app.mjs?v=20.0"></script>
 </body></html>
