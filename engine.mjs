@@ -33,13 +33,13 @@ export function move(g,col,index,to){
   if(!legalMove(g,col,index,to))return false;
   g.columns[to].push(...g.columns[col].splice(index));reveal(g.columns[col]);g.moves++;g.score--;complete(g);return true;
 }
-export function canDeal(g){return g.stock.length>=10&&g.columns.every(c=>c.length>0);}
-export function deal(g){
-  if(!canDeal(g))return false;
+export function canDeal(g,allowEmpty=true){return g.stock.length>=10&&(allowEmpty||g.columns.every(c=>c.length>0));}
+export function deal(g,allowEmpty=true){
+  if(!canDeal(g,allowEmpty))return false;
   for(const c of g.columns){const x=g.stock.pop();x.up=true;c.push(x);}
   g.score--;g.moves++;complete(g);return true;
 }
-export function hint(g){
+export function hint(g,allowEmpty=true){
   const possible=[];
   for(let from=0;from<10;from++){
     const c=g.columns[from];
@@ -57,7 +57,7 @@ export function hint(g){
     }
   }
   possible.sort((a,b)=>b.weight-a.weight);
-  return possible[0]??(canDeal(g)?{deal:true}:null);
+  return possible[0]??(canDeal(g,allowEmpty)?{deal:true}:null);
 }
 export function valid(g){
   if(!g||g.version!==1||![1,2,4].includes(g.difficulty)||!Array.isArray(g.columns)||g.columns.length!==10||!g.columns.every(Array.isArray)||!Array.isArray(g.stock)||!Array.isArray(g.completed)||g.completed.length>8||g.stock.length%10||g.stock.length>50||!Number.isFinite(g.score)||!Number.isInteger(g.moves)||!Number.isFinite(g.elapsed))return false;

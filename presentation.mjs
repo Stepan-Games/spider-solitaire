@@ -44,3 +44,22 @@ export function stackScale(column,space,up,down){
   const total=column.slice(0,-1).reduce((s,c)=>s+(c.up?up:down),0);
   return total?Math.min(1,Math.max(0,space)/total):1;
 }
+
+// A single rebound followed by a fade before a second contact.
+export function victoryFrames(r,height,i){
+  const turn=9*Math.sin(i*1.76+.4);
+  const drift=r.width*(.62*Math.sin(i*2.39)-.24);
+  const side=(i%2?1:-1)*r.width*.34;
+  const lift=Math.min(r.height*.34,height*.083);
+  const frames=[];
+  for(let n=0;n<=60;n++){
+    const offset=n/60,t=Math.min(1,n/42),u=Math.max(0,(n-42)/18);
+    const angle=turn*t*(1-u*.7);
+    const a=angle*Math.PI/180;
+    const floor=height-(r.height*(1+Math.cos(a))+r.width*Math.abs(Math.sin(a)))/2;
+    const y=r.y+(floor-r.y)*(.12*t+.88*t*t)-lift*4*u*(1-u);
+    const x=r.x+drift*t+side*u;
+    frames.push({offset,transform:'translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg)',opacity:Math.min(1,2*(1-u))});
+  }
+  return frames;
+}

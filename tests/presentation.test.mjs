@@ -81,3 +81,18 @@ test('stack spacing fits a fixed viewport, including the last full card',()=>{
   assert(cards.slice(0,-1).reduce((y,c)=>y+k*(c.up?39:19),0)<=210.001);
  }
 });
+
+import {victoryFrames} from '../presentation.mjs';
+test('each of 104 cards has one contact with the floor, gentle rebound and fade',()=>{
+ const r={x:200,y:120,width:100,height:150};
+ for(let i=0;i<104;i++){
+  const frames=victoryFrames(r,800,i);
+  const clearance=frames.map(({transform})=>{
+    const [,x,y,a]=transform.match(/translate3d\(([^p]+)px,([^p]+)px,0\) rotate\(([^d]+)deg\)/).map(Number);
+    const angle=a*Math.PI/180;
+    return 800-y-(150*(1+Math.cos(angle))+100*Math.abs(Math.sin(angle)))/2;
+  });
+  assert.equal(clearance.filter((gap,n)=>Math.abs(gap)<.01&&frames[n].opacity>0).length,1);
+  assert(clearance[51]>0&&clearance[51]<60);assert.equal(frames.at(-1).opacity,0);
+ }
+});
